@@ -29,6 +29,14 @@ exports.handleEvent = async (event) => {
       });
       break;
 
+    case "INVENTORY_RESERVED":
+      await Order.updateOne({ _id: data.orderId }, { status: "CONFIRMED" });
+      break;
+
+    case "INVENTORY_REJECTED":
+      await Order.updateOne({ _id: data.orderId }, { status: "CANCELLED" });
+      break;
+
     default:
       console.log(`Unhandled event type: ${type}`);
   }

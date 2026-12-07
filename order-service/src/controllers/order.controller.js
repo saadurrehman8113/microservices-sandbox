@@ -32,5 +32,14 @@ exports.createOrder = async (req, res) => {
     totalAmount: total,
   });
 
+  await axios.post("http://event-bus:3000/events", {
+    id: uuid(),
+    type: "ORDER_CREATED",
+    data: {
+      orderId: order._id,
+      items: order.items,
+    },
+  });
+
   res.status(201).json(order);
 };
